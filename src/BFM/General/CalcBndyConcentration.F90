@@ -163,7 +163,7 @@
   real(RLEN),intent(IN)                  :: temp(0:kmax)
   real(RLEN),intent(IN)                  :: rho(0:kmax)
   real(RLEN),intent(OUT)                 :: alk(0:kmax)
-  real(RLEN),parameter                   :: S_CRIT_ALK=32.0_RLEN
+  real(RLEN),parameter                   :: S_CRIT_ALK=23.0_RLEN  !here the two eqns give a similar value
   real(RLEN)                             :: salinity
   real(RLEN)                             :: temp_eff
   real(RLEN)                             :: alk_umol_kg
