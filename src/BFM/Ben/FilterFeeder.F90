@@ -359,7 +359,8 @@
   food  =   food  + food_PT(:)
 
   ! For microzooplankton:
-  cx_any=sum(ZI_Fc,1)
+!JM  cx_any=sum(ZI_Fc,1)
+  cx_any=sum(ZI_Fc,2)
   food_ZI  =    cx_any * MM_vector(cx_any,  clu)
   food  =   food+ food_ZI
 
@@ -625,7 +626,8 @@
 
   ! calculate max uptake  of food/m3. Check uptake pressure
   ! in lowest layer and limit if necessary
-  fluc=food_ZI *suf ;cx_any=sum(ZI_Fc,1)
+!JM  fluc=food_ZI *suf ;cx_any=sum(ZI_Fc,1)
+  fluc=food_ZI *suf ;cx_any=sum(ZI_Fc,2)
   call LimitChange_vector(POSITIVE,fluc,cx_any,corr_max,px_limit)
   ! calculate max uptake  of food/m2. Compare uptake pressure
   ! with food in whole water column and limit if necessary
@@ -720,8 +722,10 @@
   !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
   ! Pelagic Detritus
   !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+!JM forgot to change p_max?  call CorrectConcNearBed_vector(Depth_Ben(:),sediR2_Ben(:),p_height(y),&
+!JM                                        p_max,NO_BOXES_XY,px_limit)
   call CorrectConcNearBed_vector(Depth_Ben(:),sediR2_Ben(:),p_height(y),&
-                                        p_max,NO_BOXES_XY,px_limit)
+                                        corr_not,NO_BOXES_XY,px_limit)
   ruR2c= R2x_food_c *suf *Depth_Ben*px_limit
   call addbotflux_vector(POSITIVE,iiPel,ppR2c,iiBen,ppyc,ruR2c)
   reR2c= R2x_food_c *se_uR2 *Depth_Ben*px_limit

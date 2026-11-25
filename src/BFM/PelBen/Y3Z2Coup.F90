@@ -117,7 +117,10 @@
 !write(LOGUNIT,*) 'before correctconc'
 !stop
 
-      call CorrectConcNearBed(Depth(BoxNumber),sediMeZ(iiZ2,BoxNumber) &
+!JM bug found by Christos related to index swap for new coupling
+!JM      call CorrectConcNearBed(Depth(BoxNumber),sediMeZ(iiZ2,BoxNumber) &
+!JM                                   , p_heighty,1.0D+40,corr)
+      call CorrectConcNearBed(Depth(BoxNumber),sediMeZ(BoxNumber,iiZ2) &
                                    , p_heighty,1.0D+40,corr)
       ! flux Z2 -> Yy3 
       ruYy3c  = min(Depth(BoxNumberXY),p_heighty)*corr* Z2c(BoxNumber)
