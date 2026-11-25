@@ -722,10 +722,8 @@
   !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
   ! Pelagic Detritus
   !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-!JM forgot to change p_max?  call CorrectConcNearBed_vector(Depth_Ben(:),sediR2_Ben(:),p_height(y),&
-!JM                                        p_max,NO_BOXES_XY,px_limit)
   call CorrectConcNearBed_vector(Depth_Ben(:),sediR2_Ben(:),p_height(y),&
-                                        corr_not,NO_BOXES_XY,px_limit)
+                                        p_max,NO_BOXES_XY,px_limit)
   ruR2c= R2x_food_c *suf *Depth_Ben*px_limit
   call addbotflux_vector(POSITIVE,iiPel,ppR2c,iiBen,ppyc,ruR2c)
   reR2c= R2x_food_c *se_uR2 *Depth_Ben*px_limit
