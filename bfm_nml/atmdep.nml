@@ -1,5 +1,5 @@
 &atmdep_nml
-  use_atmdep = .true.
+  use_atmdep = .false.
   atmdep_file = 'atmdep.nc'
   n_atmdep_fields = 2
   atmdep_flux_vars = 'dep_noy_total', 'dep_nhx_total'
