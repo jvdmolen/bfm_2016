@@ -141,6 +141,7 @@
       p_pe_R1s=0.06  ,  &
       p_epsChla=10.0e-3  ,  &  ! Chla-contribution to extinction
       p_epsR6=0.1e-3, &  !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+      p_epsR1=0.0e-3, &  !-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
       p_xeff_an=0.5, &    ! relative efficieny of anaerobic processes compared to aerobic
       p_mdTdz=0.01 ! if the max(DTdz) between all layers>0.01 the mixlayer depths are
                    ! calculated in CalulateThermoVars; otherwise all three vars which
@@ -190,7 +191,7 @@
     p_PAR, ChlLightFlag, LightForcingFlag, use_function_for_eps0,p_eps0, & 
     p_epsESS, p_InitSink, p_d_tot,p_d_tot_2, p_clD1D2m, p_pe_R1c, p_pe_R1n, &
     p_pe_R1p, p_pe_R1s, p_peZ_R1c, p_peZ_R1n,p_peZ_R1p,   &
-    p_epsChla, p_epsR6,p_xeff_an,p_max_state_change,p_max_state_rate, &
+    p_epsChla, p_epsR1,p_epsR6,p_xeff_an,p_max_state_change,p_max_state_rate, &
     p_qpPhc, p_qnUlc,p_qR6cQ9x, p_xdensilt_k, p_mdTdz,p_surface_1d, &
     check_fixed_quota,p_dry_ben,p_check_track,nan_check,mass_conservation_check
     integer :: i

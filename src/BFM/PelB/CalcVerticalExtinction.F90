@@ -48,7 +48,8 @@
 #endif
   use mem, ONLY: xEPS, xEPS_0, xEPS_ESS, xEPS_Chl, ABIO_eps, ESS,  &
       iiPhytoPlankton, iiC, iiL, NO_BOXES,NO_BOXES_XY, PhytoPlankton
-  use mem_Param, ONLY: p_eps0, p_epsR6, p_epsESS, ChlLightFlag, p_epsChla
+  use mem, ONLY: xEPS_R1, R1c, xEPS_R6
+  use mem_Param, ONLY: p_eps0, p_epsR6, p_epsESS, ChlLightFlag, p_epsChla, p_epsR1
   use mem_Phyto,ONLY:p_qchlc 
 ! use mem,  ONLY: Output2d_1,Output2d_2,Output2d_3, Output2d_4
 #ifdef INCLUDE_MACROPHYT
@@ -107,16 +108,19 @@
         xEPS_0(:)= ZERO
         xEPS_ESS(:)= ZERO
         xEPS_Chl(:)= p_epsR6* R6c(:)
-    case (1)
-      select case ( p_eps0  == ZERO)
-        case( .TRUE. )
-          xEPS_ESS(:)  =   ABIO_eps(:)
-          xEPS_Chl(:)  =   p_epsR6* R6c(:)
-        case( .FALSE. )
+    case (1)                                  !JM this is the full calculation, others are for testing
+!JM      select case ( p_eps0  == ZERO)
+!JM        case( .TRUE. )
+!JM          xEPS_ESS(:)  =   ABIO_eps(:)
+!JM          xEPS_Chl(:)  =   p_epsR6* R6c(:)
+!JM        case( .FALSE. )
           xEPS_0(:)    =   p_eps0 
           xEPS_ESS(:)  =   p_epsESS* ESS(:)
-          xEPS_Chl(:)  =   p_epsR6* R6c(:)
-      end select
+!JM          xEPS_Chl(:)  =   p_epsR6* R6c(:)
+          xEPS_Chl(:)  =   ZERO               !JM: added below
+          xEPS_R1(:)  =   p_epsR1* R1c(:)
+          xEPS_R6(:)  =   p_epsR6* R6c(:)
+!JM      end select
     case(2)
         xEPS_0(:)= ZERO
         xEPS_ESS(:)  = p_epsESS* ESS(:)
@@ -176,7 +180,8 @@
 !write(LOGUNIT,*)'extinction: after macrophyto'
 #endif
  
-  xEPS= xEPS_0 + xEPS_ESS +xEPS_Chl
+!JM  xEPS= xEPS_0 + xEPS_ESS +xEPS_Chl
+  xEPS= xEPS_0 + xEPS_ESS + xEPS_Chl + xEPS_R1 + xEPS_R6
 
   end
 !BOP

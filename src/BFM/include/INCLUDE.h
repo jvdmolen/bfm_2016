@@ -244,6 +244,8 @@
 #define xEPS_0(A) D3DIAGNOS(A,ppxEPS_0)
 #define xEPS_ESS(A) D3DIAGNOS(A,ppxEPS_ESS)
 #define xEPS_Chl(A) D3DIAGNOS(A,ppxEPS_Chl)
+#define xEPS_R1(A) D3DIAGNOS(A,ppxEPS_R1)
+#define xEPS_R6(A) D3DIAGNOS(A,ppxEPS_R6)
 #define pCO2(A) D3DIAGNOS(A,pppCO2)
 #define CO2(A) D3DIAGNOS(A,ppCO2)
 #define HCO3(A) D3DIAGNOS(A,ppHCO3)

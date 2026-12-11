@@ -328,6 +328,8 @@ end
      xEPS_0               : cdom+background extinction coefficient : 1/m
      xEPS_ESS             : silt extinction coefficient : 1/m
      xEPS_Chl             : Chl extinction coefficient : 1/m
+     xEPS_R1              : R1 extinction coefficient : 1/m
+     xEPS_R6              : R6 extinction coefficient : 1/m
      EPLi(PhytoPlankton)  : Optimal light in PhytoPlankton : W/m2
      ABIO_eps             # the abiotic extinction coeff. calculated in silt models
 end

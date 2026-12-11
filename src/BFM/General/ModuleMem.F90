@@ -119,7 +119,7 @@
 
       integer,parameter,public  ::NO_D2_BOX_STATES =101
 
-      integer,parameter,public  ::NO_D3_BOX_DIAGNOSS =206
+      integer,parameter,public  ::NO_D3_BOX_DIAGNOSS =208
 
       integer,parameter,public  ::NO_D2_BOX_DIAGNOSS =469
 
@@ -349,6 +349,8 @@
 !     xEPS_0                       cdom+background extinction coefficient             1/m
 !   xEPS_ESS                                  silt extinction coefficient             1/m
 !   xEPS_Chl                                   Chl extinction coefficient             1/m
+!    xEPS_R1                                    R1 extinction coefficient             1/m
+!    xEPS_R6                                    R6 extinction coefficient             1/m
 !       pCO2                                         partial CO2 pressure               -
 !        CO2                                            CO2 concentration          mol/kg
 !       HCO3                                          HCO3- concentration          mol/kg
@@ -523,10 +525,11 @@
       & ppNun=39, ppNup=40, ppsediR2=41, ppsediR6=42,&
       & ppsediR6s=43, ppsediRZ=44, ppsediR9=45, ppsediB1=46,&
       & ppPOC=47, ppPON=48, ppPOP=49, ppPTi=50, pplimnuti=51,&
-      & ppO2o_vr=52, ppN1p_vr=53, ppN3n_vr=54, ppChla_vr=55, ppR6c_vr=56,&
-      & ppxSizeMA_m=57, ppxSizeMA_d=58, ppqR2P1=59, ppxEPS=60, ppxEPS_0=61,&
-      & ppxEPS_ESS=62, ppxEPS_Chl=63, pppCO2=64, ppCO2=65, ppHCO3=66,&
-      & ppCO3=67, pppH=68, ppAc=69, ppCAc=70, ppDIC=71
+      & ppO2o_vr=52, ppN1p_vr=53, ppN3n_vr=54, ppChla_vr=55,&
+      & ppR6c_vr=56, ppxSizeMA_m=57, ppxSizeMA_d=58, ppqR2P1=59, ppxEPS=60,&
+      & ppxEPS_0=61, ppxEPS_ESS=62, ppxEPS_Chl=63, ppxEPS_R1=64,&
+      & ppxEPS_R6=65, pppCO2=66, ppCO2=67, ppHCO3=68, ppCO3=69, pppH=70,&
+      & ppAc=71, ppCAc=72, ppDIC=73
 
      integer,public ::&
       & ppiNPI(iiPhytoPlankton),&
@@ -559,15 +562,15 @@
       & ppPrDIC=9, ppPrAc=10, ppPrpH=11, ppPrBDc=12, ppPrBChlC=13
 
      real(RLEN),public,dimension(:),pointer :: ETW, ESW, EIR, ERHO, ESS,&
-      & cmO2o, XO2o, eO2mO2, Chla, ws_out, flPTN6r, sN4N3n, flN4N3n,&
-      & flN3N4n, flN3O4n, flBaZTc, pNaNt, flR1O3c, flR1N4n, flB1N4n,&
-      & flPIN4n, rmB1c, flR3R2c, p_xfree_R2, fr_lim_BN_n,&
+      & cmO2o, XO2o, eO2mO2, Chla, ws_out, flPTN6r, sN4N3n,&
+      & flN4N3n, flN3N4n, flN3O4n, flBaZTc, pNaNt, flR1O3c, flR1N4n,&
+      & flB1N4n, flPIN4n, rmB1c, flR3R2c, p_xfree_R2, fr_lim_BN_n,&
       & fr_lim_B1_n, fr_lim_B1_p, fl_xgrazing_B1c, rml, qpR6c, qnR6c, qsR6c,&
-      & qpB1c, qnB1c, pMIupZ4, rnetPTc, flnDIn, flnDIp, Nun, Nup, sediR2,&
-      & sediR6, sediR6s, sediRZ, sediR9, sediB1, POC, PON, POP, PTi,&
-      & limnuti, O2o_vr, N1p_vr, N3n_vr, Chla_vr, R6c_vr, xSizeMA_m,&
-      & xSizeMA_d, qR2P1, xEPS, xEPS_0, xEPS_ESS, xEPS_Chl, pCO2, CO2, HCO3,&
-      & CO3, pH, Ac, CAc, DIC
+      & qpB1c, qnB1c, pMIupZ4, rnetPTc, flnDIn, flnDIp, Nun, Nup,&
+      & sediR2, sediR6, sediR6s, sediRZ, sediR9, sediB1, POC, PON,&
+      & POP, PTi, limnuti, O2o_vr, N1p_vr, N3n_vr, Chla_vr, R6c_vr,&
+      & xSizeMA_m, xSizeMA_d, qR2P1, xEPS, xEPS_0, xEPS_ESS, xEPS_Chl,&
+      & xEPS_R1, xEPS_R6, pCO2, CO2, HCO3, CO3, pH, Ac, CAc, DIC
 
      real(RLEN),public,dimension(:,:),pointer :: iNPI, sugPI, sunPI, sdoPI,&
       & qpPc, qnPc, qsPc, qlPc, qpZc, qnZc, qp_mz,&
