@@ -610,7 +610,8 @@
           ns=ns+ PhytoPlankton(i,iiS)/p_qsRc(i)
           h=h+ PhytoPlankton(i,iiC)
         endif
-        cx_any=cx_any * PhytoPlankton(i,iiC)
+!JM bug        cx_any=cx_any * PhytoPlankton(i,iiC)
+        cx_any=cx_any + PhytoPlankton(i,iiC)
     enddo
 
 
