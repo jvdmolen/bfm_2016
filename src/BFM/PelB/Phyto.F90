@@ -808,6 +808,11 @@
     sx_any=sumc-slc+sdo-ses-srs
     !rate=new -toomuch (especially in winter)  -degradation
 
+!JM don't allow the chl-c quotum to grow beyond a limit
+where (phytol>(1.D0*p_qchlc(phyto)*phytoc))
+  new_Chl=ZERO
+endwhere
+
     rate_Chl=new_Chl- sdo* phytol-et*p_sdchl_d(phyto)* phytol
 !     + min(ZERO,sx_any )*  max( ZERO, phytol- p_qchlc(phyto)* phytoc)
 
