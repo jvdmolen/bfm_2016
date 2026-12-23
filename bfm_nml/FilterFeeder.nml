@@ -62,13 +62,14 @@
 !  p_puQ6:  	 Food matrix detritus on the sediment (Q6)
 !  p_PI:  	 Food matrix Y3 on diatoms
 !  p_max:  	 maxmium fraction available for food/m2 available for uptake
+!JM: p_sxresus: factor for resuspension for young FF back to Z2, but shear-stress dependent mortality for adult FF
 
 &FilterFeeder_parameters
 p_sum = 0.78,0.13
 p_q10 = 2.0,2.0,
 p_R6 = 0.0,0.0,
-p_puPI(1,:) = 1,1,0,0,1,1, 
-p_puPI(2,:) = 1,1,0,1,1,1, 
+p_puPI(1,:) = 1,1,1,0,1,1, 
+p_puPI(2,:) = 1,1,1,0,1,1, 
 p_puZE(1,:) = 0,0,0,
 p_puZE(2,:) = 0,0,0.5,
 p_puePI = 0.25,0.25,
@@ -104,6 +105,7 @@ p_fsat_y=0.9
 p_clxTemp=6.0
 sw_lim=2
 /
+!JM mussels eat picophytoplankton, https://doi.org/10.1098/rsif.2021.0741, fig 2
 !Removed parameters:
 ! p_Rpsfcnp = 1.00,1.00,
 ! p_Rpsfs   = 1.00,1.00,
